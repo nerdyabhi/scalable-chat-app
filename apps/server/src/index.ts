@@ -11,6 +11,8 @@ async function init() {
   httpServer.listen(port, () => {
     console.log(`Http server started at port ${port}`);
   });
+
+  socketService.initListeners();
 }
 
 init();

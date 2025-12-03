@@ -4,14 +4,12 @@ class socketService {
   private _io: Server;
 
   constructor() {
-    this._io = new Server(
-      {
-        cors:{
-          allowedHeaders:['*'],
-          origin:'*'
-        }
-      }
-    );
+    this._io = new Server({
+      cors: {
+        allowedHeaders: ["*"],
+        origin: "*",
+      },
+    });
     console.log("Socket Service Initialized");
   }
 

@@ -1,5 +1,5 @@
 import { Server } from "socket.io";
-
+import { pub, sub } from "../config/redis";
 class socketService {
   private _io: Server;
 
@@ -10,7 +10,8 @@ class socketService {
         origin: "*",
       },
     });
-    console.log("Socket Service Initialized");
+
+    sub.subscribe("MESSAGES");
   }
 
   get io() {
@@ -20,12 +21,21 @@ class socketService {
   public initListeners() {
     const io = this.io;
     console.log("initialisting socket listeners ");
+
     io.on("connect", (socket) => {
       console.log("New socket connected with id : ", socket.id);
 
       socket.on("event:message", async ({ message }) => {
-        console.log("New Message received: ", message);
+        console.log("Received message: ", message);
+
+        await pub.publish("MESSAGES", JSON.stringify({ message }));
       });
+    });
+
+    sub.on("message", async (channel, message) => {
+      if (channel === "MESSAGES") {
+        io.emit("message", message);
+      }
     });
   }
 }
